@@ -1,10 +1,35 @@
-generator client { provider = "prisma-client-js" }
-datasource db { provider = "postgresql"; url = env("DATABASE_URL") }
+generator client {
+  provider = "prisma-client-js"
+}
 
-enum Role { COMPANY_ADMIN COMPANY_OPERATOR STORE_OPERATOR }
-enum UnitStatus { IN_STOCK SOLD RESERVED DAMAGED }
-enum ScanMode { RECEIVE SELL AUDIT }
-enum SaleStatus { COMPLETED CANCELLED }
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  COMPANY_ADMIN
+  COMPANY_OPERATOR
+  STORE_OPERATOR
+}
+
+enum UnitStatus {
+  IN_STOCK
+  SOLD
+  RESERVED
+  DAMAGED
+}
+
+enum ScanMode {
+  RECEIVE
+  SELL
+  AUDIT
+}
+
+enum SaleStatus {
+  COMPLETED
+  CANCELLED
+}
 
 model User {
   id String @id @default(cuid())
@@ -26,6 +51,7 @@ model Store {
   units InventoryUnit[]
   scans ScanEvent[]
   sales Sale[]
+  userLinks UserStore[]
 }
 model UserStore {
   userId String
