@@ -6,7 +6,7 @@ import { requireAuth, requireCompany } from '../middleware/auth.js';
 export const storeRouter = Router();
 storeRouter.use(requireAuth);
 // Company-only lookup: replace adapter with the real Admin Panel API contract after docs/credentials are supplied.
-storeRouter.get('/lookup/:storeId', requireCompany, async (req,res) => {
+storeRouter.get<{ storeId: string }>('/lookup/:storeId', requireCompany, async (req,res) => {
   const storeId = req.params.storeId;
   const local = await prisma.store.findUnique({where:{id:storeId}});
   if (local) return res.json({store:local,source:'pos-cache'});
